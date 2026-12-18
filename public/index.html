@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<title>TCG Beta: Trigun gegen TMNT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#1a1e26;--ink:#eef0f4;--mut:#9aa3b2;--gold:#e0b23a;--line:#ffffff1f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,h4,.lp,button,.ph,nav a{font-family:Rajdhani,"Nunito Sans",sans-serif}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.02;margin:0 0 10px}h2{font-size:26px;margin:18px 0 8px}h3{font-size:22px;margin:14px 0 6px}
+button{font-size:17px;font-weight:700;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#262c38;color:var(--ink);cursor:pointer}
+button.pri{background:var(--gold);color:#241a02;border-color:transparent}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,.card:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0e1015;color:var(--ink);padding:0 12px}
+.meta{color:var(--mut);font-size:14px}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+nav{display:flex;gap:6px;max-width:760px;margin:0 auto;padding:12px 16px 0}
+nav button{flex:1}nav button.on{background:#3a3220;border-color:var(--gold);color:var(--gold)}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{font-size:16px}.seg button.on{background:#3a3220;border-color:var(--gold);color:var(--gold)}
+.go{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.panel{background:var(--panel);border-radius:16px;padding:16px;margin:12px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><button type="button" data-tab="play" class="on">Spielen</button><button type="button" data-tab="decks">Decks</button></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;background:#1d1a12;border:1px solid #e0b23a44;border-radius:18px;padding:22px;margin-bottom:6px}
+.hero p{margin:0;color:#d8d2bf;max-width:46ch}
+.fan{width:170px;height:150px;position:relative}
+.fan img{width:92px;position:absolute;top:4px;border-radius:7px}.fan img:first-child{left:0;transform:rotate(-9deg)}.fan img:last-child{left:70px;transform:rotate(8deg)}
+@media(max-width:520px){.hero{grid-template-columns:1fr}.fan{margin:0 auto}}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
+.modes button{min-height:64px;font-size:19px}.modes button.on{background:#3a3220;border-color:var(--gold);color:var(--gold)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row2 input{flex:1;min-width:140px}
+.code{font:700 54px/1 Rajdhani,sans-serif;letter-spacing:10px;color:var(--gold)}
+.plist{list-style:none;padding:0;margin:10px 0}.plist li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;background:#555}.dot.on{background:#4ad06a}
+</style>
+<section id="menu" class="wrap">
+  <div class="hero">
+    <div><h1>Trigun gegen TMNT</h1><p>Beta des eigenen Sammelkartenspiels. Spiel online gegen Freunde, trainiere gegen die KI oder sieh dir die Decks an.</p></div>
+    <div class="fan" aria-hidden="true"><img src="cards/s/vash-vorne.webp" alt=""><img src="cards/s/splinter-vorne.webp" alt=""></div>
+  </div>
+  <div class="modes" id="modes">
+    <button type="button" data-mode="online">Online gegen Freunde</button>
+    <button type="button" data-mode="ai">Gegen KI</button>
+    <button type="button" data-mode="watch">KI gegen KI</button>
+    <button type="button" data-mode="sim">Simulation</button>
+  </div>
+  <div id="onlineBox" class="panel" hidden>
+    <fieldset><legend>Dein Name</legend><div class="row2"><input id="nameIn" maxlength="20" autocomplete="nickname" placeholder="z. B. Chris"></div></fieldset>
+    <div id="offlineNote" class="meta" hidden>Online-Spiele gehen nur, wenn die Seite über den Server geöffnet ist.</div>
+    <h3>Neuen Raum erstellen</h3>
+    <p class="meta">Wähle unten Deck und Regeln, dann bekommst du einen Code für deinen Freund.</p>
+    <div class="go"><button type="button" class="pri" id="createBtn">Raum erstellen</button></div>
+    <h3>Einem Raum beitreten</h3>
+    <div class="row2"><input id="codeIn" maxlength="4" autocapitalize="characters" placeholder="Code, z. B. K7QP"><button type="button" class="pri" id="joinBtn">Beitreten</button></div>
+    <p id="netMsg" class="meta" role="status"></p>
+  </div>
+  <div id="opts"></div>
+  <div class="go" id="localGo"><button type="button" class="pri" id="startBtn">Partie starten</button><button type="button" id="resetSet">Standardregeln</button></div>
+  <p class="meta">Bosse mit Artworks, alle anderen Karten noch mit Platzhaltern. Tippe eine Karte an, um ihren Text und deine Möglichkeiten zu sehen.</p>
+</section>
+
+<section id="lobby" class="wrap" hidden>
+  <h1>Raum</h1>
+  <div class="panel">
+    <p class="meta">Schick diesen Code oder den Link an deinen Freund.</p>
+    <div class="code" id="lobCode">----</div>
+    <div class="go"><button type="button" id="copyLink">Link kopieren</button></div>
+    <p class="meta" id="lobLink"></p>
+  </div>
+  <div class="panel">
+    <h3>Spieler</h3><ul class="plist" id="lobPlayers"></ul>
+    <fieldset><legend>Dein Deck</legend><div class="seg" id="lobDeck"></div></fieldset>
+    <p class="meta" id="lobRules"></p>
+    <div class="go"><button type="button" class="pri" id="lobStart" hidden>Partie starten</button><button type="button" id="lobLeave">Raum verlassen</button></div>
+    <p class="meta" id="lobMsg" role="status"></p>
+  </div>
+</section>
+
+<style>
+#game{max-width:640px;margin:0 auto;padding:8px 8px 24px}
+.top{display:flex;gap:8px;align-items:center}.top #ticker{flex:1;font-size:13px;color:var(--mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.top button{min-height:40px;font-size:15px;padding:0 12px}
+.pbar{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:2px 12px;padding:6px 10px;background:var(--panel);border-radius:12px;margin:6px 0;border:1px solid transparent}
+.pbar.act{border-color:var(--gold)}
+.who{display:flex;flex-direction:column;line-height:1.15}.who span{font-size:13px;color:var(--mut)}
+.lp{font-size:26px;font-weight:700;color:var(--gold)}.lp.last{color:#ff6b6b;font-size:20px}
+.cnt{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 8px;font-size:13px;color:var(--mut)}
+.lnk{min-height:28px;padding:0 6px;font:inherit;font-size:14px;background:none;border:0;color:#9fc2ff;text-decoration:underline}
+.field{display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px}
+.field.opp{background:#1b1f2c}.field.me{background:#1a2420}
+.frow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.slot{aspect-ratio:63/88;border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.slot.bslot{border-color:#e0b23a66;color:#e0b23aaa}.slot.info{border:0;text-align:center;line-height:1.2}.slot.gone{visibility:hidden}
+.trow .card,.trow .slot{transform:scale(.86)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 4px}
+.ph{font-size:18px;font-weight:700}.btns{display:flex;flex-wrap:wrap;gap:8px}.hint{width:100%;color:#ffb3b3;font-size:14px}
+.wait{color:var(--mut);font-size:14px}
+.hand{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 10px;scroll-snap-type:x proximity}
+.hand .card{flex:none;width:min(19vw,96px);scroll-snap-align:start}
+.empty{color:var(--mut);font-size:14px;padding:12px}
+#log{background:var(--panel);border-radius:12px;margin-top:8px}
+#logList{list-style:none;margin:0;padding:10px 12px;max-height:42vh;overflow-y:auto;font-size:14px}#logList li{padding:2px 0;border-bottom:1px solid #ffffff0d}#logList li.turn{color:var(--gold);font-weight:700;padding-top:8px}
+</style>
+<section id="game" hidden>
+  <div class="top"><button type="button" id="quitBtn">Menü</button><span id="ticker"></span><button type="button" id="logBtn">Protokoll</button></div>
+  <div id="oppBar"></div>
+  <div id="oppRows" class="field opp"></div>
+  <div id="ctl" class="ctl"></div>
+  <div id="meRows" class="field me"></div>
+  <div id="meBar"></div>
+  <div id="hand" class="hand"></div>
+  <aside id="log" hidden><ul id="logList"></ul></aside>
+</section>
+
+<style>
+.card{position:relative;aspect-ratio:63/88;border-radius:8px;cursor:pointer;user-select:none;transition:transform .2s;background:#000}
+.card img{width:100%;height:100%;object-fit:cover;display:block;border-radius:7px;pointer-events:none}
+.card .st{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:2px 4px;background:#000000c8;color:#fff;font:700 clamp(11px,2.6vw,14px)/1.2 Rajdhani,sans-serif;border-radius:0 0 7px 7px}
+.card .st .up{color:#86e39a}.card .st .dn{color:#ff9a9a}
+.card .eq{position:absolute;left:3px;right:3px;bottom:24px;background:#4f7aa0;color:#fff;font-size:11px;text-align:center;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .lock{position:absolute;left:3px;top:20px;background:#6b2bd6;color:#fff;font-size:11px;padding:0 4px;border-radius:4px}
+.card.def{transform:rotate(90deg) scale(.72)}
+.card.down{border:2px solid #5b62b8;background:#23265a;padding:3px;display:flex}.card .back{flex:1;border-radius:5px;background:repeating-linear-gradient(45deg,#2d3270 0 7px,#23265a 7px 14px)}
+.card .peek{position:absolute;left:2px;right:2px;bottom:3px;font-size:11px;text-align:center;background:#000a;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card.can{box-shadow:0 0 0 2px #ffffffaa}.card.sel{outline:3px solid #fff;outline-offset:1px}
+.card.tgt{outline:3px solid #ff5a5a;outline-offset:1px;animation:pulse 1s infinite}
+.card .cnt{position:absolute;top:-6px;right:-6px;background:var(--gold);color:#241a02;font:700 15px/1 Rajdhani,sans-serif;border-radius:999px;padding:5px 8px 3px}
+@keyframes pulse{50%{outline-color:#ff5a5a44}}
+#sheet{position:fixed;inset:0;background:#000000a8;display:flex;align-items:flex-end;justify-content:center;z-index:20}
+#sheet[hidden]{display:none}
+.sh{background:#1d222c;width:100%;max-width:640px;max-height:88vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sh h3{margin-top:0}
+.bigwrap{display:flex;gap:10px;justify-content:center;margin-bottom:8px}
+.bigimg{width:min(300px,72vw);border-radius:14px;display:block}.bigimg.other{width:min(150px,36vw);opacity:.55;align-self:flex-end}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin:10px 0}
+#toast{position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#2b2412;border:1px solid var(--gold);color:#ffe7a6;padding:10px 16px;border-radius:12px;z-index:30;max-width:92vw;font-weight:700;text-align:center}
+#toast[hidden]{display:none}
+</style>
+
+<style>
+.dsel{display:flex;gap:6px;margin:12px 0}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;margin:8px 0 18px}
+</style>
+<section id="decks" class="wrap" hidden>
+  <h1>Decks</h1>
+  <p class="meta">Alle Karten der Starterdecks. Tippe eine Karte an für die Großansicht.</p>
+  <div class="dsel seg" id="deckSel"></div>
+  <div id="deckList"></div>
+</section>
+
+<style>
+.bar{height:12px;background:#ffffff14;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.wr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;margin:8px 0}.wr b{text-align:right;font-family:Rajdhani;font-size:20px}
+.wb{height:22px;background:#ffffff10;border-radius:6px;overflow:hidden}.wb i{display:block;height:100%}.wb .tri{background:var(--gold)}.wb .tmn{background:#3fae5a}.wb .drw{background:#777}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+</style>
+<section id="sim" class="wrap" hidden>
+  <h1>Simulation</h1>
+  <p class="meta">KI gegen KI, abwechselnd beginnend.</p>
+  <div id="simOut"></div>
+  <div class="go"><button type="button" id="simBack">Zurück zum Menü</button></div>
+</section>
+
+<div id="sheet" hidden></div>
+<div id="toast" hidden role="status"></div>
+
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="host.js"></script>
+<script src="client.js"></script>
+</body>
+</html>

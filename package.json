@@ -1,0 +1,17 @@
+{
+  "name": "tcg-beta",
+  "version": "0.1.0",
+  "description": "TCG Beta: Trigun gegen TMNT",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "ws": "^8.23.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}
