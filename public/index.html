@@ -28,6 +28,33 @@ fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:700;margin-bottom
 .panel{background:var(--panel);border-radius:16px;padding:16px;margin:12px 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
+<style>
+/* iPad und große Bildschirme */
+@media (min-width:760px){
+  #game{max-width:860px}
+  .hand .card{width:min(13vw,120px)}
+  .ctl .ph{font-size:20px}
+}
+@media (min-width:900px) and (orientation:landscape){
+  #game{max-width:none;padding:10px 16px 16px;display:grid;column-gap:16px;
+    grid-template-columns:auto minmax(260px,340px);
+    grid-template-areas:"top top" "orows obar" "orows ctl" "mrows ctl" "mrows mbar" "hand log";
+    grid-template-rows:auto auto 1fr 1fr auto auto;align-items:start;justify-content:center}
+  #game .top{grid-area:top;margin-bottom:6px}
+  #oppBar{grid-area:obar}#meBar{grid-area:mbar;align-self:end}
+  #oppRows{grid-area:orows}#meRows{grid-area:mrows}
+  #ctl{grid-area:ctl;flex-direction:column;align-items:stretch;align-self:center}
+  #ctl .btns{flex-direction:column}#ctl .btns button{width:100%;min-height:52px;font-size:19px}
+  #hand{grid-area:hand;padding-top:10px}
+  #log{grid-area:log;margin-top:10px;max-height:180px;overflow:hidden}#logList{max-height:170px}
+  #log[hidden]{display:block!important}
+  #logBtn{display:none}
+  .field{--ch:calc((100vh - 300px) / 4);width:calc(var(--ch) * .716 * 5 + 48px);max-width:calc(100vw - 400px)}
+  .pbar{grid-template-columns:auto 1fr;}.pbar .cnt{grid-column:1 / -1;justify-content:flex-start}
+  .hand .card{width:calc((100vh - 300px) / 4 * .716)}
+}
+</style>
 </head>
 <body>
 
